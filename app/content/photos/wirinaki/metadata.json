@@ -1,0 +1,29 @@
+{
+  "slug": "wirinaki",
+  "title": "Wirinaki",
+  "description": "Native podocarp forest in the Wirinaki Te Pua-a-Tāne Conservation Park.",
+  "location": {
+    "name": "Wirinaki Forest",
+    "region": "Hawke's Bay",
+    "island": "north-island",
+    "coordinates": null
+  },
+  "camera": {
+    "make": null,
+    "model": null,
+    "lens": null,
+    "aperture": null,
+    "iso": null,
+    "shutterSpeed": null,
+    "focalLength": null
+  },
+  "dateTaken": "2026-07-20",
+  "season": "winter",
+  "weather": null,
+  "tags": ["forest", "native-bush"],
+  "collections": ["featured"],
+  "cover": "cover.webp",
+  "gallery": ["02.webp", "03.webp", "04.webp", "05.webp"],
+  "featured": true,
+  "printAvailable": false
+}

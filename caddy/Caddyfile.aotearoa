@@ -1,0 +1,15 @@
+# NOTE — actual deployment deviation from this plan:
+# In production, `cloudflared` runs as a host-level systemd service and
+# routes directly to the app container's published port (localhost:3010),
+# bypassing Caddy entirely for this specific service. See docs/adr/0006
+# for the full reasoning and the tradeoff this introduces. This Caddyfile
+# block is kept as the originally-designed routing path and is valid if
+# the deployment is ever switched to route through Caddy instead.
+
+aotearoa.yourdomain.com {
+    reverse_proxy aotearoa:3000
+    encode gzip zstd
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    }
+}

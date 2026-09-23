@@ -1,0 +1,80 @@
+/*
+  Project Aotearoa — Design Token System
+  Every visual value in the product should trace back to a token here.
+  Derived from a reference landscape photograph (frost, moss, mountain, mist).
+*/
+
+:root {
+  /* ---- Color: base palette ---- */
+  --color-void: #0B0D0C;
+  --color-charcoal: #151816;
+  --color-charcoal-2: #1D211E;
+  --color-moss: #3C4A3A;
+  --color-moss-bright: #6B8F5E;
+  --color-mist: #8FA3A0;
+  --color-stone: #5C5A54;
+  --color-soft-white: #EDEDE8;
+  --color-mountain-blue: #3A4A52;
+  --color-frost: #C9D2CE;
+
+  /* ---- Color: semantic ---- */
+  --color-bg: var(--color-void);
+  --color-surface: var(--color-charcoal);
+  --color-surface-raised: var(--color-charcoal-2);
+  --color-text-primary: var(--color-soft-white);
+  --color-text-secondary: var(--color-mist);
+  --color-text-muted: var(--color-stone);
+  --color-accent: var(--color-moss-bright);
+  --color-border: rgba(237, 237, 232, 0.08);
+  --color-border-strong: rgba(237, 237, 232, 0.16);
+
+  /* ---- Typography scale ---- */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-2xl: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  --text-3xl: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem;
+  --space-24: 6rem; --space-32: 8rem; --space-48: 12rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px; --radius-md: 10px; --radius-lg: 18px; --radius-full: 999px;
+
+  /* ---- Shadow / elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 40px rgba(107, 143, 94, 0.15);
+
+  /* ---- Blur / glass morphism ---- */
+  --blur-sm: 8px; --blur-md: 16px; --blur-lg: 32px;
+  --glass-bg: rgba(21, 24, 22, 0.55);
+  --glass-border: rgba(237, 237, 232, 0.12);
+
+  /* ---- Breakpoints (reference) ---- */
+  --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px; --bp-2xl: 1536px;
+
+  /* ---- Container widths ---- */
+  --container-content: 1200px; --container-wide: 1600px; --container-full: 100%;
+
+  /* ---- Motion ---- */
+  --duration-fast: 150ms; --duration-base: 300ms; --duration-slow: 600ms; --duration-cinematic: 1200ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* ---- Z-index scale ---- */
+  --z-base: 0; --z-elevated: 10; --z-sticky: 100; --z-overlay: 500; --z-modal: 900; --z-toast: 950; --z-max: 999;
+}

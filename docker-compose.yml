@@ -1,0 +1,26 @@
+services:
+  aotearoa:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    image: project-aotearoa:latest
+    container_name: aotearoa
+    ports:
+      - "3010:3000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 512m
+    cpus: "1.0"
+    networks:
+      - aotearoa_net
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  aotearoa_net:
+    driver: bridge
