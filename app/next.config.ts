@@ -1,26 +1,17 @@
 import type { NextConfig } from "next";
 
+/**
+ * Builds plain files into `out/`. Nothing from Next.js or React runs on the
+ * server: see docs/adr/0007. Security headers are set in `Caddyfile`.
+ */
 const nextConfig: NextConfig = {
-  output: "standalone", // critical for the slim Docker runtime image
+  output: "export",
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 768, 1024, 1280, 1536, 1920, 2560],
-  },
-  experimental: {
-    optimizePackageImports: ["framer-motion"],
-  },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // Keep in step with WIDTHS in scripts/images.mjs.
+    imageSizes: [320],
+    deviceSizes: [640, 960, 1280, 1920, 2560],
   },
 };
 

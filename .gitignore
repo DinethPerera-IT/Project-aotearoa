@@ -1,6 +1,14 @@
+app/node_modules
+app/.next
+app/out
+app/public/_img
+app/next-env.d.ts
 node_modules
 .next
 .env
-.env.local
+.env.*
 .DS_Store
 *.log
+*.tsbuildinfo
+# Photos can carry GPS in their EXIF, so originals stay out of this public repo.
+app/public/photos

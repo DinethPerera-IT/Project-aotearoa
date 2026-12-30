@@ -1,5 +1,7 @@
 # ADR 0001: Web Framework
 
+> Update: ADR 0007 replaces the `standalone` server with plain files.
+
 ## Problem
 Need a framework for a media-heavy, SEO-critical, content-driven site that must scale
 toward a map, blog, search, collections, and eventually a print store and admin dashboard

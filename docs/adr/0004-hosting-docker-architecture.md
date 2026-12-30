@@ -1,5 +1,7 @@
 # ADR 0004: Hosting & Docker Architecture
 
+> Update: ADR 0007 replaces the Node runtime image with plain files.
+
 ## Problem
 Site must run reliably in the existing homelab, alongside other services, without becoming
 a new risk to those services or the network.
