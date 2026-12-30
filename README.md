@@ -12,8 +12,8 @@ Related repo: [homelab-infrastructure](https://github.com/DinethPerera-IT/homela
 
 ## Stack
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion + Lenis · Zod ·
-Docker · Cloudflare Tunnel
+Next.js 16 (static export) · TypeScript · Tailwind CSS v4 · Framer Motion + Lenis · Zod ·
+Caddy · Docker · Cloudflare Tunnel
 
 ## Content architecture
 
@@ -51,9 +51,16 @@ pnpm dev
 
 ## Deploying
 
+Put the photos in `app/public/photos/` first (see `app/README-content.md`). They aren't in this repo,
+because originals can carry GPS. The build stops and lists any that are missing.
+
 ```bash
 docker compose up -d --build
+scripts/check-container.sh
 ```
+
+The container only hands out files: no Node, no shell, no way out to the internet.
+See `docs/adr/0007`.
 
 See `caddy/Caddyfile.aotearoa` for the originally-planned reverse-proxy route, and
 `docs/adr/0006` for how the actual production deployment differs from that plan.
@@ -73,5 +80,5 @@ Full detail in the relevant ADRs, summarized here:
 
 ## Status
 
-Active — live and publicly deployed. Content organization is ongoing (one location fully
+Active. Content organization is ongoing (one location fully
 built out with the full image pipeline so far, more in progress).

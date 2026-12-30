@@ -1,39 +1,23 @@
-# ---- deps: install dependencies only ----
-FROM node:22-alpine AS deps
+# ---- build: turn the site into plain files ----
+FROM node:24-alpine AS build
 WORKDIR /app
-RUN corepack enable
-COPY package.json pnpm-lock.yaml* .npmrc* ./
-RUN pnpm config set fetch-timeout 300000 && \
-    pnpm config set fetch-retries 5 && \
-    pnpm config set network-concurrency 4 && \
-    pnpm install --frozen-lockfile
-
-# ---- builder: build the Next.js app ----
-FROM node:22-alpine AS builder
-WORKDIR /app
-RUN corepack enable
-COPY --from=deps /app/node_modules ./node_modules
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm install -g pnpm@12.31.0
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --fetch-timeout=300000 --fetch-retries=5 --network-concurrency=4
 COPY . .
 RUN pnpm build
 
-# ---- runner: minimal production image ----
-FROM node:22-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV PORT=3000
+# ---- web server binary ----
+FROM caddy:2.11.9-alpine AS caddy
+# A plain copy drops the "open low ports" permission, which this site doesn't need.
+RUN cat /usr/bin/caddy > /caddy && chmod 755 /caddy
 
-RUN addgroup --system --gid 1001 nodejs \
- && adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/content ./content
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
+# ---- final image: one program and the files. No shell, no Node, no package manager. ----
+FROM scratch
+COPY --from=caddy /caddy /caddy
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/out /srv
+USER 65532:65532
 EXPOSE 3000
-
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://localhost:3000/api/health || exit 1
-
-CMD ["node", "server.js"]
+ENTRYPOINT ["/caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

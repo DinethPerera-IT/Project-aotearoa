@@ -1,0 +1,52 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 2m
+			idle 2m
+		}
+		max_header_size 16KB
+	}
+}
+
+:3000 {
+	root * /srv
+	encode zstd gzip
+	log {
+		output stdout
+	}
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=31536000"
+		X-Frame-Options DENY
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy same-origin
+		-Server
+	}
+
+	# The site is only files, so nothing but reading makes sense.
+	@write not method GET HEAD
+	respond @write 405
+
+	respond /api/health 200
+
+	@forever path /_next/static/*
+	header @forever Cache-Control "public, max-age=31536000, immutable"
+	@photos path /_img/*
+	header @photos Cache-Control "public, max-age=86400"
+
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

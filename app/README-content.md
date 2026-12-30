@@ -6,4 +6,5 @@
    resolution for the detail page, `thumbs/` downsized for grid/homepage use).
 3. Copy `content/photos/wirinaki/metadata.json` as a template and fill in real values.
    Leave a field `null` if unknown — the schema treats it as optional.
-4. Optionally add `story.mdx` for a behind-the-shot writeup.
+4. Run `pnpm build`. It makes every size the site needs, without EXIF, and stops if a cover is missing.
+5. Optionally add `story.mdx` for a behind-the-shot writeup.
